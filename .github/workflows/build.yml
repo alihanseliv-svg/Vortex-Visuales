@@ -10,7 +10,9 @@ jobs:
           distribution: temurin
           java-version: 25
       - name: Unzip
-        run: unzip -q "$(ls VortexVisual_*.zip | sort -V | tail -1)"
+                run: |
+          ls -la
+          unzip -oq "$(ls *.zip | sort -V | tail -1)"
       - name: Build
         run: cd VortexVisual && bash gradlew build
       - uses: actions/upload-artifact@v4

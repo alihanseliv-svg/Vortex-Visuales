@@ -1,0 +1,19 @@
+name: Build mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Unzip
+        run: unzip -q "$(ls VortexVisual_*.zip | sort -V | tail -1)"
+      - name: Build
+        run: cd VortexVisual && bash gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VortexVisual-jar
+          path: VortexVisual/build/libs/*.jar

@@ -10,12 +10,20 @@ jobs:
           distribution: temurin
           java-version: 25
       - name: Unzip
-                run: |
+        run: |
           ls -la
-          unzip -oq "$(ls *.zip | sort -V | tail -1)"
+          ZIP=$(ls *.zip 2>/dev/null | sort -V | tail -1)
+          if [ -n "$ZIP" ]; then unzip -oq "$ZIP"; fi
       - name: Build
-        run: cd VortexVisual && bash gradlew build
+        run: |
+          GRADLEW=$(find . -name gradlew | head -1)
+          if [ -z "$GRADLEW" ]; then
+            echo "Нет проекта: загрузите zip мода в репозиторий"
+            exit 1
+          fi
+          cd "$(dirname "$GRADLEW")"
+          bash gradlew build
       - uses: actions/upload-artifact@v4
         with:
           name: VortexVisual-jar
-          path: VortexVisual/build/libs/*.jar
+          path: "**/build/libs/*.jar"
